@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toca Toquinho — Planejamento Mensal 4–6 anos</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#F5F5F7;color:#111;font-size:14px}
+  :root{--o:#D4620A;--b:#1B4F7A;--g:#2A7A3A;--p:#6A1B9A;--t:#1B7A6A;
+        --ol:#FFF0E8;--bl:#E8EDF5;--gl:#E9F5EB;--pl:#F5EAF9;--tl:#E8F5F3}
+
+  /* TOP BAR */
+  .topbar{background:var(--b);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .topbar-title{font-size:15px;font-weight:600}
+  .topbar-sub{font-size:11px;opacity:.7;margin-top:1px}
+  .topbar-tag{font-size:11px;background:var(--o);padding:3px 10px;border-radius:12px;font-weight:500}
+
+  /* MAIN TABS */
+  .main-tabs{display:flex;gap:6px;padding:12px 16px;background:#fff;border-bottom:1px solid #E5E5E7;overflow-x:auto;position:sticky;top:52px;z-index:90}
+  .main-tab{padding:7px 16px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid #E5E5E7;background:#F5F5F7;color:#555;white-space:nowrap;transition:all .15s}
+  .main-tab.on{color:#fff;border-color:transparent}
+
+  /* PANEL */
+  .panel{display:none;padding:12px 16px;max-width:720px;margin:0 auto}
+  .panel.vis{display:block}
+
+  /* WEEK TABS */
+  .week-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .week-tab{padding:6px 13px;border-radius:16px;font-size:11px;font-weight:500;cursor:pointer;border:1.5px solid;background:transparent;transition:all .15s;white-space:nowrap}
+
+  /* WEEK HEADER CARD */
+  .week-card{border-radius:12px;margin-bottom:10px;overflow:hidden}
+  .wc-top{padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+  .wc-num{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+  .wc-title{font-size:16px;font-weight:600;margin-bottom:2px}
+  .wc-sub{font-size:12px;opacity:.75}
+  .wc-bncc{display:inline-block;margin-top:6px;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+
+  /* OBJ BOX */
+  .obj-box{padding:10px 14px;border-radius:8px;margin-bottom:10px;font-size:13px;line-height:1.6;border-left:3px solid}
+
+  /* ACCORDION */
+  .acc{border:1px solid #E5E5E7;border-radius:10px;margin-bottom:7px;overflow:hidden;background:#fff}
+  .acc-h{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;cursor:pointer;font-size:13px;font-weight:500;color:#111;user-select:none}
+  .acc-h:hover{background:#F9F9F9}
+  .acc-arr{font-size:11px;color:#888;transition:transform .2s;flex-shrink:0}
+  .acc-arr.o{transform:rotate(180deg)}
+  .acc-b{display:none;padding:10px 14px;border-top:1px solid #F0F0F0}
+  .acc-b.o{display:block}
+
+  /* MOMENT ROWS */
+  .mom-row{display:grid;grid-template-columns:26px 150px 1fr;gap:8px;align-items:start;padding:8px 10px;border-radius:8px;background:#F7F7F9;margin-bottom:5px}
+  .mom-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px}
+  .mom-title{font-size:12px;font-weight:600}
+  .mom-time{font-size:10px;color:#777;margin-top:1px}
+  .mom-desc{font-size:12px;color:#444;line-height:1.55}
+
+  /* ACTIVITY CARDS */
+  .act-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:480px){.act-grid{grid-template-columns:1fr}}
+  .act-card{border-radius:9px;padding:10px 12px;border:1px solid #E5E5E7;background:#F9F9FB}
+  .act-name{font-size:13px;font-weight:600;margin-bottom:3px}
+  .act-mat{font-size:11px;color:#666;margin-bottom:7px}
+  .act-step{font-size:11px;color:#444;line-height:1.55;padding-left:14px;position:relative;margin-bottom:3px}
+  .act-step::before{content:'→';position:absolute;left:0;font-weight:600}
+  .act-dica{margin-top:8px;padding:5px 8px;border-radius:6px;font-size:10px;font-style:italic;color:#555;border-left:2px solid}
+
+  /* BANK CARDS */
+  .bank-card{border-radius:10px;padding:12px 14px;background:#fff;border:1px solid #E5E5E7;margin-bottom:8px;border-left-width:4px}
+  .bank-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:5px}
+  .bank-name{font-size:14px;font-weight:600}
+  .bank-tag{font-size:9px;padding:2px 8px;border-radius:10px;color:#fff;font-weight:700}
+  .bank-meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+  .bank-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500}
+  .bank-step{font-size:12px;color:#444;line-height:1.55;padding-left:20px;position:relative;margin-bottom:4px;counter-increment:step}
+  .bank-step::before{content:counter(step);position:absolute;left:0;font-weight:700;font-size:11px}
+  .bank-steps{counter-reset:step}
+  .bank-dica{margin-top:8px;padding:6px 10px;border-radius:6px;font-size:11px;font-style:italic;color:#555;border-left:2px solid}
+
+  /* STATS STRIP */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+  .stat{background:#fff;border-radius:8px;padding:8px 10px;text-align:center;border:1px solid #E5E5E7}
+  .stat-n{font-size:20px;font-weight:600}
+  .stat-l{font-size:10px;color:#777;margin-top:2px}
+
+  /* SECTION HEADER */
+  .sec-hd{padding:12px 16px;margin:-12px -16px 14px;font-size:13px;font-weight:600;color:#fff}
+  .intro-text{font-size:12px;color:#666;margin-bottom:12px;font-style:italic}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="topbar-title">🎵 Toca Toquinho</div>
+    <div class="topbar-sub">Planejamento Mensal · 4 a 6 anos</div>
+  </div>
+  <div class="topbar-tag">Semente Sonora</div>
+</div>
+
+<div class="main-tabs">
+  <button class="main-tab on" style="background:var(--b)" onclick="showMain('plan',this)">📅 Planejamento</button>
+  <button class="main-tab" onclick="showMain('ritmo',this)">♫ Banco de Ritmo</button>
+  <button class="main-tab" onclick="showMain('mem',this)">★ Memorização</button>
+</div>
+
+<!-- PLANEJAMENTO -->
+<div class="panel vis" id="panel-plan">
+  <div class="stats" style="margin-top:12px">
+    <div class="stat"><div class="stat-n" style="color:var(--b)">4</div><div class="stat-l">semanas</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--o)">24+</div><div class="stat-l">atividades</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--g)">6</div><div class="stat-l">momentos/aula</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--p)">60</div><div class="stat-l">min/aula</div></div>
+  </div>
+  <div class="week-tabs" id="week-tabs"></div>
+  <div id="week-content"></div>
+</div>
+
+<!-- RITMO -->
+<div class="panel" id="panel-ritmo">
+  <div style="margin-top:12px">
+    <div class="intro-text">6 atividades práticas independentes — use em qualquer semana conforme a necessidade</div>
+    <div id="bank-r"></div>
+  </div>
+</div>
+
+<!-- MEMORIZAÇÃO -->
+<div class="panel" id="panel-mem">
+  <div style="margin-top:12px">
+    <div class="intro-text">6 atividades práticas independentes — use em qualquer semana conforme a necessidade</div>
+    <div id="bank-m"></div>
+  </div>
+</div>
+
+<script>
+const O='#D4620A',B='#1B4F7A',G='#2A7A3A',P='#6A1B9A',T='#1B7A6A';
+const OL='#FFF0E8',BL='#E8EDF5',GL='#E9F5EB',PL='#F5EAF9',TL='#E8F5F3';
+
+const weeks=[
+{n:1,c:O,bg:OL,title:'O Pulso Mora em Mim',sub:'Descobrindo o pulso interno — o coração da música',
+ obj:'Desenvolver a percepção do pulso regular através do corpo e do movimento. A criança descobre que a música tem um coração que bate — e que esse coração também está dentro dela.',
+ bncc:'EI03TS01 · EI03CG01 · EI03EF01',
+ moments:[
+  {n:'1',c:O,t:'Acolhida Sonora',time:'8 min',d:'Canção de acolhida com palmas no pulso. O educador canta o nome de cada criança na melodia, batendo uma palma por sílaba. Ritual fixo de abertura.'},
+  {n:'2',c:B,t:'Escuta Viva',time:'8 min',d:'Educador toca pandeiro em pulso constante sem falar. As crianças ouvem 30s, depois colocam a mão no peito: "é igual ao coração?" Discussão livre.'},
+  {n:'3',c:G,t:'Corpo em Jogo',time:'12 min',d:'Rítmica Dalcroze: caminhar livremente ao pulso do pandeiro. Pandeiro para = todo mundo para. "Estátua do Pulso" — o corpo interioriza o beat.'},
+  {n:'4',c:P,t:'Canção do Dia',time:'12 min',d:'"Marcha Soldado" ou "Bão Balalão" — aprender marcando o pulso com o pé. Canto neutro (lá-lá-lá) primeiro, depois com letra. Audiação interna ativada.'},
+  {n:'5',c:T,t:'Exploração Criativa',time:'12 min',d:'Cada criança escolhe um objeto da sala e descobre como marcá-lo no pulso. Apresentar para o grupo. O pulso é o fio — os sons são diferentes.'},
+  {n:'6',c:O,t:'Despedida',time:'8 min',d:'Canção de despedida com palma coletiva no pulso. Ritual: educador apaga o som — as crianças continuam batendo internamente. Audiação em ação.'},
+ ],
+ ar:[
+  {name:'Estátua do Pulso',mat:'Pandeiro',steps:['Crianças caminham ao pulso do pandeiro','Pandeiro para: congelar na posição','Quem se mover vira "maestro" ajudante','Variar: rápido, lento, forte, fraco'],dica:'Varie o andamento sem avisar — aguça a escuta ativa.'},
+  {name:'Passa o Pulso',mat:'Bola',steps:['Roda sentada — passar a bola no beat 1','Bola vai e volta no beat','O pulso não para quando alguém erra','Variação: duas bolas em direções opostas'],dica:'A bola é o pretexto — o pulso é o aprendizado real.'},
+ ],
+ am:[
+  {name:'Canto do Nome',mat:'Nenhum',steps:['Educador canta cada nome em 4 notas simples','Criança repete exatamente como ouviu','Turma repete o nome de cada colega','Versão 2: ritmo diferente toda semana'],dica:'Memorizar ritmos no próprio nome é audiação pura.'},
+  {name:'Sequência de 3',mat:'Pandeiro, palma, pé',steps:['Educador faz sequência de 3 sons distintos','Crianças ouvem sem imitar','Silêncio de 4 tempos — depois repetem','Ampliar: 4, 5 sons progressivamente'],dica:'O silêncio antes de repetir é onde a memorização acontece.'},
+ ],
+},
+{n:2,c:B,bg:BL,title:'Padrões que Dançam',sub:'Ostinato rítmico e percussão corporal em camadas',
+ obj:'Introduzir padrões rítmicos repetidos (ostinato) através da percussão corporal. A criança cria, repete e combina padrões de 2 a 4 sons — desenvolvendo memória rítmica e independência musical.',
+ bncc:'EI03TS01 · EI03CG02 · EI03EF01',
+ moments:[
+  {n:'1',c:O,t:'Acolhida Sonora',time:'8 min',d:'Canção de acolhida com groove: palma-palma-pé. Educador estabelece o ostinato antes de cantar — as crianças entram no padrão ao chegar.'},
+  {n:'2',c:B,t:'Escuta Viva',time:'8 min',d:'Audição de música com ostinato claro (batuque, música africana). Crianças identificam o padrão que se repete. "O que ficou se repetindo?"'},
+  {n:'3',c:G,t:'Corpo em Jogo',time:'14 min',d:'Construção em camadas Dalcroze: Grupo 1 = palma (beat 1). Grupo 2 = estalo (2 e 4). Grupo 3 = pé (subdivisão). Ouvir o que se forma. Trocar funções.'},
+  {n:'4',c:P,t:'Canção do Dia',time:'10 min',d:'"Sambalelê" ou "Que chuva boa" com ostinato corporal. Um grupo canta, outro mantém o groove. Trocar. Sentir a diferença de funções musicais.'},
+  {n:'5',c:T,t:'Exploração Criativa',time:'12 min',d:'Cada criança cria um padrão de 4 sons com o corpo. Apresenta ao grupo, que repete. O educador encadeia todos juntos — ensemble espontâneo.'},
+  {n:'6',c:O,t:'Despedida',time:'8 min',d:'O ostinato vai ficando mais suave camada por camada: pé para, estalo para, palma para — silêncio. Canção de despedida ao final.'},
+ ],
+ ar:[
+  {name:'Eco Rítmico Crescente',mat:'Palmas',steps:['Educador bate 2 sons — crianças repetem','Bate 3 sons — crianças repetem','Chegar até 8 sons sem perder o pulso','Nunca corrija — a criança ajusta sozinha'],dica:'Nunca corrija — deixe a criança ajustar na próxima rodada.'},
+  {name:'Robô e Humano',mat:'Pandeiro',steps:['O "robô" mantém sempre o mesmo ostinato','O "humano" improvisa por cima livremente','Trocar papéis a cada 8 compassos','Versão: dois grupos coletivos'],dica:'4-6 anos adoram ser o "robô" — constância trabalhada com prazer.'},
+ ],
+ am:[
+  {name:'Memória de Padrão',mat:'Cartões coloridos',steps:['3 cores = 3 sons (palma=vermelho, pé=azul, estalo=amarelo)','Educador mostra sequência de 3 cartões','Crianças memorizam e executam','Tirar os cartões — executar de memória'],dica:'A cor é o andaime retirado conforme a memória se consolida.'},
+  {name:'Telefone Rítmico',mat:'Nenhum',steps:['Fila de costas — última criança ouve o padrão','Bate nas costas do colega da frente','O padrão passa até o início da fila','O primeiro executa em voz alta — conferir!'],dica:'O "erro" que chega transformado é musical em si — celebre e analise.'},
+ ],
+},
+{n:3,c:G,bg:GL,title:'A Música que Fica',sub:'Memorização por gesto, repetição e narrativa',
+ obj:'Desenvolver estratégias de memorização musical através de gesto corporal, canto neutro e narrativa. A criança memoriza melhor quando o som está ligado a um movimento, uma história ou uma imagem.',
+ bncc:'EI03TS01 · EI03EF06 · EI03EF01',
+ moments:[
+  {n:'1',c:O,t:'Acolhida Sonora',time:'8 min',d:'Canção de acolhida com gestos — cada frase tem um gesto fixo. Mesma canção das semanas anteriores. A repetição mensal constrói memória de longo prazo.'},
+  {n:'2',c:B,t:'Escuta Viva',time:'8 min',d:'Educador canta melodia de 4 compassos sem letra. Pausa. Crianças fecham os olhos e a "cantam por dentro". Depois externalizam. Exercício de audiação puro.'},
+  {n:'3',c:G,t:'Corpo em Jogo',time:'12 min',d:'"Dança da Memória": cada seção musical tem movimento fixo (A=rodopiar, B=agachar, C=pular). Ao repetir, a criança antecipa o movimento — a memória musical funciona.'},
+  {n:'4',c:P,t:'Canção do Dia',time:'12 min',d:'Canção nova com história. A narrativa ancora a letra. Aprender em 3 passadas: 1ª só ouvir, 2ª gestuar, 3ª cantar. A progressão é intencional.'},
+  {n:'5',c:T,t:'Exploração Criativa',time:'12 min',d:'Cada criança cria um "gesto-âncora" para a canção do dia. Compartilhar. A turma escolhe um gesto coletivo para a memória grupal.'},
+  {n:'6',c:O,t:'Despedida',time:'8 min',d:'Canção com gesto fixo. Educador: "O que ficou na memória hoje?" As crianças cantam o que lembraram. Valorizar cada resposta.'},
+ ],
+ ar:[
+  {name:'Ritmo-Movimento',mat:'Nenhum',steps:['Semínima=passo, colcheia=dois passinhos, mínima=esticar','Educador dita sequência — crianças caminham','Depois: caminham e batem palma simultaneamente','Variação: fazer no lugar, só com as mãos'],dica:'O movimento é a notação do corpo — a criança de 4-6 anos já entende.'},
+  {name:'Pergunta e Resposta',mat:'Palmas',steps:['Educador "pergunta" com 4 batidas','Criança "responde" com 4 batidas livres','Não há resposta errada — tudo é válido','Variação: resposta idêntica ou completamente diferente'],dica:'Call and response é a estrutura mais antiga de memorização musical humana.'},
+ ],
+ am:[
+  {name:'Canção-Imagem',mat:'Papel A3, giz de cera',steps:['Crianças ouvem a canção do mês pela 3ª vez','Cada uma desenha o que a música "parece"','Depois: cantar olhando para o desenho','O desenho é a partitura visual pessoal'],dica:'A criança que desenhou a canção a lembrará para sempre.'},
+  {name:'Eu Ensino Pra Você',mat:'Nenhum',steps:['Criança escolhe uma canção aprendida no mês','Ensina para um colega ou para a família','Para ensinar precisa lembrar com clareza','O ato de ensinar consolida a memorização'],dica:'Ensinar é o nível mais alto de memorização — funciona para qualquer idade.'},
+ ],
+},
+{n:4,c:P,bg:PL,title:'Criando e Lembrando',sub:'Síntese do mês — criação, improvisação e consolidação',
+ obj:'Integrar ritmo e memorização em atividade criativa coletiva. A criança usa tudo que aprendeu no mês para criar, improvisar e apresentar — consolidando os aprendizados de forma expressiva e autoral.',
+ bncc:'EI03TS01 · EI03EF01 · EI03EF06 · EI03CG02',
+ moments:[
+  {n:'1',c:O,t:'Acolhida Sonora',time:'8 min',d:'"Boa-Tarde Ritual": acolhida com a sequência de gestos do mês. A criança que lembrar o gesto da Semana 1 começa. Cadeia de memória coletiva.'},
+  {n:'2',c:B,t:'Escuta Viva',time:'8 min',d:'Retrospectiva: educador toca fragmentos de cada canção do mês. As crianças levantam a mão ao reconhecer e cantam o título. Memória de longo prazo em ação.'},
+  {n:'3',c:G,t:'Corpo em Jogo',time:'14 min',d:'Grande ensemble: Grupo 1 = pulso (Sem.1). Grupo 2 = ostinato (Sem.2). Grupo 3 = dança da memória (Sem.3). Todos juntos por 2 minutos. A síntese soa.'},
+  {n:'4',c:P,t:'Canção do Dia',time:'10 min',d:'"Canção da Turma": 4 compassos criados coletivamente. Cada criança contribui com uma frase. O educador organiza e canta junto.'},
+  {n:'5',c:T,t:'Exploração Criativa',time:'12 min',d:'Mini-concerto: cada criança apresenta seu padrão rítmico (Sem.2) + seu gesto-âncora (Sem.3). 30 segundos cada. Aplausos genuínos para todos.'},
+  {n:'6',c:O,t:'Despedida',time:'8 min',d:'A Canção da Turma criada hoje vira a despedida do mês. Cantada por todos. Fica como memória do grupo. Revisitada no próximo mês.'},
+ ],
+ ar:[
+  {name:'Grande Ensemble',mat:'Corpo + instrumentos',steps:['3 grupos com funções distintas','Grupo 1: pulso constante (palma)','Grupo 2: ostinato de 4 sons','Grupo 3: melodia cantada','Trocar funções a cada sinal do educador'],dica:'Manter sua parte ouvindo as outras é a essência do músico de conjunto.'},
+  {name:'Ritmo Surpresa',mat:'Caixinhas com objetos',steps:['Caixinhas com arroz, botões ou pedras (fechadas)','Crianças chacoalham sem ver o conteúdo','Criar padrão de 4 sons com a caixinha','Os outros identificam o material pelo timbre'],dica:'Timbre + ritmo = musicalidade completa. A curiosidade garante engajamento.'},
+ ],
+ am:[
+  {name:'Livro Sonoro da Turma',mat:'Papel, lápis, cola',steps:['Cada criança cria uma página com o ritmo favorito do mês','Pode ser desenhado do jeito dela','As páginas formam um livro coletivo','Reler o livro cantando o ritmo de cada página'],dica:'O produto físico coletivo é o portfólio musical do mês.'},
+  {name:'Minha Canção de Dormir',mat:'Tarefa de casa',steps:['Criança escolhe a canção favorita do mês','Canta para a família antes de dormir','Na próxima aula: conta como foi','Quem ensinou à família ganha reconhecimento especial'],dica:'A canção que entra no ritual de dormir fica memorizada para sempre.'},
+ ],
+},
+];
+
+const bankR=[
+  {name:'Trenzinho Rítmico',dur:'10 min',age:'4–6',mat:'Nenhum',c:O,tag:'LOCOMOTOR',
+   steps:['Fila indiana — as crianças são os vagões','O "locomotor" faz padrão de 4 sons','Os vagões repetem em sequência — padrão percorre a fila','Trocar o locomotor a cada 2 minutos'],
+   dica:'O movimento em fila ancora o ritmo no corpo inteiro.'},
+  {name:'Chuva Rítmica',dur:'8 min',age:'4–5',mat:'Nenhum',c:B,tag:'SENSORIAL',
+   steps:['Dedos que pingam levemente nas pernas (gotinhas)','Palmas suaves (chuva fraca)','Palmas fortes (tempestade)','Pé no chão (trovão) → tudo diminui até o silêncio'],
+   dica:'A narrativa da chuva garante atenção e progressão natural de dinâmica.'},
+  {name:'Quem Está Marcando?',dur:'10 min',age:'5–6',mat:'Pandeiro',c:G,tag:'PERCEPÇÃO',
+   steps:['Uma criança fecha os olhos','Um "regente" secreto muda o padrão rítmico','Os outros imitam sem indicar explicitamente quem é','A criança descobre quem está liderando'],
+   dica:'Exige escuta ativa, não visual. Forma o músico de conjunto.'},
+  {name:'Ritmo do Nome',dur:'10 min',age:'4–6',mat:'Palmas',c:P,tag:'IDENTIDADE',
+   steps:['Cada criança bate as sílabas do próprio nome','Turma toda repete o ritmo do colega','Combinar dois nomes simultaneamente','Criar polirritmia simples com os nomes'],
+   dica:'Porta de entrada para percussão polirrítmica. Muito inclusivo.'},
+  {name:'Para e Vai',dur:'8 min',age:'4–5',mat:'Pandeiro',c:T,tag:'PULSO',
+   steps:['Música toca: crianças dançam livremente','Música para: congelam','Suave = movimento suave; forte = movimento amplo','Incluir pausa surpresa de 8 beats sem aviso'],
+   dica:'A pausa inesperada é onde o pulso interno é testado.'},
+  {name:'Fala que Vira Ritmo',dur:'12 min',age:'5–6',mat:'Nenhum',c:O,tag:'LINGUAGEM',
+   steps:['Escolher frase curta ("eu gosto de pizza")','Bater o ritmo das palavras nas palmas','Dizer a frase sem som, apenas batendo','Criar variações: mesma frase, ritmo diferente'],
+   dica:'A relação linguagem-ritmo é central na Music Learning Theory de Gordon.'},
+];
+
+const bankM=[
+  {name:'Canção em Camadas',dur:'12 min',age:'4–6',mat:'Nenhum',c:G,tag:'AUDIAÇÃO',
+   steps:['1ª: educador canta, crianças só ouvem','2ª: crianças movem os lábios (sem som)','3ª: cantam muito baixinho','4ª: cantam em voz plena','5ª: canto neutro lá-lá-lá (letra internalizada)'],
+   dica:'As 5 camadas são o protocolo Gordon de internalização. Nunca pule etapas.'},
+  {name:'Desenho Sonoro',dur:'15 min',age:'4–6',mat:'Papel A3, giz de cera',c:O,tag:'SINESTESIA',
+   steps:['Educador toca um trecho musical (30-60s)','Criança desenha livremente enquanto ouve','Terminou o trecho — terminou o desenho','Criança "toca" o desenho com o dedo'],
+   dica:'O desenho vira partitura pessoal. A criança que desenhou lembrará para sempre.'},
+  {name:'Eco Melódico Progressivo',dur:'10 min',age:'4–6',mat:'Nenhum',c:B,tag:'IMITAÇÃO',
+   steps:['Educador canta 2 notas — silêncio de 3s — crianças repetem','3 notas — silêncio — repetem','4 notas — silêncio — repetem','Chegar até 8 notas com afinação e ritmo'],
+   dica:'O silêncio antes de repetir é onde a memória auditiva se consolida.'},
+  {name:'Mestre Mandou Musical',dur:'10 min',age:'5–6',mat:'Pandeiro',c:P,tag:'ATENÇÃO',
+   steps:['"Mestre mandou... cantar a 2ª frase da canção!"','"Mestre mandou... bater o ritmo do refrão!"','"Mestre mandou... cantarolar o início!"','Errou sem o "mestre mandou": paga prenda musical'],
+   dica:'Trabalha atenção seletiva e recuperação de memória simultaneamente.'},
+  {name:'Preencha o Silêncio',dur:'8 min',age:'4–6',mat:'Nenhum',c:T,tag:'AUDIAÇÃO INTERNA',
+   steps:['Educador canta canção conhecida','Para no meio de uma frase — silêncio de 4 beats','Crianças completam mentalmente e depois cantam','Parar em partes diferentes a cada vez'],
+   dica:'Esse exercício mede diretamente o nível de audiação da turma.'},
+  {name:'Corrente de Canção',dur:'12 min',age:'5–6',mat:'Nenhum',c:O,tag:'MEMÓRIA SERIAL',
+   steps:['Criança 1 canta a 1ª frase','Criança 2 canta a 2ª frase e assim por diante','Se travar: turma canta junto para ajudar','Depois: fazer do fim para o início (mais eficaz!)'],
+   dica:'Memorizar do fim para o início é tecnicamente mais eficaz.'},
+];
+
+// ── RENDER ────────────────────────────────────────────────────────────────
+let curWeek=1;
+
+function showMain(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('vis'));
+  document.getElementById('panel-'+id).classList.add('vis');
+  document.querySelectorAll('.main-tab').forEach(b=>{
+    b.classList.remove('on');
+    b.style.background=''; b.style.color='';
+  });
+  btn.classList.add('on');
+  btn.style.background=B; btn.style.color='#fff';
+}
+
+function showWeek(n){
+  curWeek=n;
+  document.querySelectorAll('.week-tab').forEach(b=>{
+    const wn=parseInt(b.dataset.n);
+    const wdata=weeks.find(x=>x.n===wn);
+    b.style.background=wn===n?wdata.c:'transparent';
+    b.style.color=wn===n?'#fff':wdata.c;
+    b.style.borderColor=wdata.c;
+  });
+  const w=weeks.find(x=>x.n===n);
+  const el=document.getElementById('week-content');
+  el.innerHTML=renderWeek(w);
+}
+
+function toggleAcc(id){
+  const b=document.getElementById('ab-'+id);
+  const a=document.getElementById('aa-'+id);
+  b.classList.toggle('o'); a.classList.toggle('o');
+}
+
+let accId=0;
+function acc(title,content,col){
+  const id='acc'+(++accId);
+  return `<div class="acc">
+    <div class="acc-h" onclick="toggleAcc('${id}')">
+      <span>${title}</span>
+      <span class="acc-arr" id="aa-${id}">▾</span>
+    </div>
+    <div class="acc-b" id="ab-${id}">${content}</div>
+  </div>`;
+}
+
+function renderMoments(moments){
+  return moments.map(m=>`
+    <div class="mom-row">
+      <div class="mom-num" style="background:${m.c}">${m.n}</div>
+      <div><div class="mom-title">${m.t}</div><div class="mom-time">${m.time}</div></div>
+      <div class="mom-desc">${m.d}</div>
+    </div>`).join('');
+}
+
+function renderActs(acts,col){
+  return `<div class="act-grid">${acts.map(a=>`
+    <div class="act-card" style="border-color:${col}30">
+      <div class="act-name" style="color:${col}">${a.name}</div>
+      <div class="act-mat">📦 ${a.mat}</div>
+      ${a.steps.map(s=>`<div class="act-step" style="--c:${col}">${s}</div>`).join('')}
+      <div class="act-dica" style="background:${col}15;border-color:${col}">💡 ${a.dica}</div>
+    </div>`).join('')}</div>`;
+}
+
+function renderWeek(w){
+  return `
+    <div class="week-card">
+      <div class="wc-top" style="background:${w.bg}">
+        <div class="wc-num" style="background:${w.c}">${w.n}</div>
+        <div>
+          <div class="wc-title" style="color:#111">${w.title}</div>
+          <div class="wc-sub">${w.sub}</div>
+          <span class="wc-bncc" style="background:${w.c}20;color:${w.c}">${w.bncc}</span>
+        </div>
+      </div>
+    </div>
+    <div class="obj-box" style="background:${w.bg};border-color:${w.c}">
+      <strong style="color:${w.c}">Objetivo:</strong> ${w.obj}
+    </div>
+    ${acc('♩ Estrutura da Aula — 6 Momentos (60 min)',renderMoments(w.moments),w.c)}
+    ${acc('♫ Atividades de Ritmo',renderActs(w.ar,w.c),w.c)}
+    ${acc('★ Atividades de Memorização',renderActs(w.am,w.c),w.c)}
+  `;
+}
+
+function renderBankCard(a){
+  const bg=a.c+'12'; const bc=a.c+'40';
+  return `<div class="bank-card" style="border-left-color:${a.c}">
+    <div class="bank-head">
+      <div class="bank-name">${a.name}</div>
+      <span class="bank-tag" style="background:${a.c}">${a.tag}</span>
+    </div>
+    <div class="bank-meta">
+      <span class="bank-badge" style="background:${a.c}18;color:${a.c}">⏱ ${a.dur}</span>
+      <span class="bank-badge" style="background:${a.c}18;color:${a.c}">👶 ${a.age}</span>
+      <span class="bank-badge" style="background:${a.c}18;color:${a.c}">📦 ${a.mat}</span>
+    </div>
+    <div class="bank-steps">${a.steps.map(s=>`<div class="bank-step">${s}</div>`).join('')}</div>
+    <div class="bank-dica" style="background:${a.c}10;border-color:${a.c}">💡 ${a.dica}</div>
+  </div>`;
+}
+
+// Init week tabs
+const tabsEl=document.getElementById('week-tabs');
+weeks.forEach(w=>{
+  const btn=document.createElement('button');
+  btn.className='week-tab';
+  btn.dataset.n=w.n;
+  btn.textContent=`Sem. ${w.n}: ${w.title.split(' ').slice(0,3).join(' ')}`;
+  btn.style.borderColor=w.c; btn.style.color=w.c;
+  btn.onclick=()=>showWeek(w.n);
+  tabsEl.appendChild(btn);
+});
+
+// Init content
+showWeek(1);
+document.getElementById('bank-r').innerHTML=bankR.map(renderBankCard).join('');
+document.getElementById('bank-m').innerHTML=bankM.map(renderBankCard).join('');
+</script>
+</body>
+</html>
