@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cante Sem Medo — Carrossel 01</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #DEDAD4; }
+
+.slide {
+  width: 1080px;
+  height: 1350px;
+  border-radius: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 80px 88px;
+  background: #FAFAF7;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+.sh { display:flex; justify-content:space-between; align-items:center; flex-shrink:0; }
+.tag { font-size:20px; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#D4620A; }
+.counter { font-size:20px; color:#C8C4BC; font-weight:500; letter-spacing:0.06em; }
+
+.sb { flex:1; display:flex; flex-direction:column; justify-content:center; padding:40px 0 24px; }
+
+.ghost { font-family:'Sora',sans-serif; font-size:220px; font-weight:800; color:#EEE9E0; line-height:1; margin-bottom:-24px; letter-spacing:-6px; user-select:none; }
+
+.pill { display:inline-block; background:#F2EBE0; color:#D4620A; font-size:20px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:10px 26px; border-radius:100px; margin-bottom:32px; align-self:flex-start; }
+
+.h1 { font-family:'Sora',sans-serif; font-size:76px; font-weight:800; color:#1A1209; line-height:1.08; letter-spacing:-2px; margin-bottom:36px; }
+.h1 em { font-style:normal; color:#D4620A; }
+
+.div { width:72px; height:6px; background:#D4620A; border-radius:3px; margin-bottom:36px; flex-shrink:0; }
+
+.bc { font-size:30px; line-height:1.7; color:#5A5248; font-weight:400; max-width:88%; }
+
+.swipe { font-size:22px; color:#C0BAB0; font-weight:500; letter-spacing:0.04em; margin-top:36px; }
+
+.sf { display:flex; justify-content:space-between; align-items:center; border-top:2px solid #ECEAE4; padding-top:28px; flex-shrink:0; }
+.brand { font-size:22px; font-weight:700; color:#1A1209; letter-spacing:0.06em; }
+.handle { font-size:22px; color:#C0BAB0; font-weight:400; }
+
+/* COVER */
+.cover { background:#130D06; }
+.cover .tag { color:#C9A227; }
+.cover .counter { color:#3D2F1E; }
+.cover .ghost { color:#1E140A; }
+.cover .h1 { color:#F0E8D8; }
+.cover .h1 em { color:#D4620A; }
+.cover .bc { color:#8A7060; }
+.cover .swipe { color:#4A3824; }
+.cover .sf { border-top-color:#2A1F12; }
+.cover .brand { color:#F0E8D8; }
+.cover .handle { color:#3D2F1E; }
+.cover .div { background:#C9A227; }
+
+/* PROBLEM */
+.problem .pill { background:#F5EBE8; color:#B04820; }
+.problem .div { background:#B04820; }
+.problem .h1 em { color:#B04820; }
+
+/* CARDS */
+.cards { display:flex; flex-direction:column; gap:20px; margin-top:8px; }
+.card { background:#F5F0E8; border-radius:20px; padding:28px 32px; display:flex; align-items:flex-start; gap:24px; }
+.card-num { font-family:'Sora',sans-serif; font-size:22px; font-weight:800; color:#D4620A; letter-spacing:0.1em; margin-top:4px; flex-shrink:0; width:40px; }
+.card-title { font-size:24px; font-weight:700; color:#1A1209; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+.card-desc { font-size:24px; color:#6A6058; line-height:1.45; }
+
+/* PILLAR */
+.pillar .tag { color:#1B4F7A; }
+.pillar .ghost { font-size:240px; color:#EEE9E0; margin-bottom:-28px; letter-spacing:-8px; }
+
+/* CTA */
+.cta { background:#1B4F7A; }
+.cta .tag { color:rgba(255,255,255,0.45); }
+.cta .counter { color:rgba(255,255,255,0.25); }
+.cta .h1 { color:#FFFFFF; }
+.cta .h1 em { color:#F0C060; }
+.cta .div { background:rgba(255,255,255,0.3); }
+.cta .sf { border-top-color:rgba(255,255,255,0.12); }
+.cta .brand { color:#FFFFFF; }
+.cta .handle { color:rgba(255,255,255,0.3); }
+
+.cta-list { list-style:none; display:flex; flex-direction:column; gap:28px; margin-top:8px; }
+.cta-list li { display:flex; align-items:flex-start; gap:24px; }
+.cta-list .n { flex-shrink:0; width:44px; height:44px; background:rgba(255,255,255,0.12); border-radius:50%; font-size:20px; font-weight:700; color:rgba(255,255,255,0.7); display:flex; align-items:center; justify-content:center; margin-top:4px; }
+.cta-list span { font-size:28px; color:rgba(255,255,255,0.78); line-height:1.55; }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Capa -->
+<div class="slide cover" data-document-role="page" data-label="01 — Capa">
+  <div class="sh"><span class="tag">Cante Sem Medo</span><span class="counter">1 / 7</span></div>
+  <div class="sb">
+    <div class="ghost">01</div>
+    <div class="h1">Você não<br>canta mal.<br>Você só nunca<br>teve o <em>método.</em></div>
+    <div class="div"></div>
+    <p class="bc">A diferença entre quem canta com liberdade e quem trava na primeira nota não é talento. É estrutura.</p>
+    <p class="swipe">→ Desliza para descobrir os 3 pilares</p>
+  </div>
+  <div class="sf"><span class="brand">Erick Dias</span><span class="handle">@cantesemmedo</span></div>
+</div>
+
+<!-- SLIDE 2: Problema -->
+<div class="slide problem" data-document-role="page" data-label="02 — Problema">
+  <div class="sh"><span class="tag">Cante Sem Medo</span><span class="counter">2 / 7</span></div>
+  <div class="sb">
+    <div class="pill">O problema</div>
+    <div class="h1">A maioria das pessoas<br>treina a<br><em>parte errada.</em></div>
+    <div class="div" style="background:#B04820;"></div>
+    <p class="bc">Elas se preocupam com afinação e timbre antes de entender o que gera o som. É como tentar esculpir sem saber segurar o cinzel. Resultado: tensão, travamento e frustração.</p>
+  </div>
+  <div class="sf"><span class="brand">Erick Dias</span><span class="handle">@cantesemmedo</span></div>
+</div>
+
+<!-- SLIDE 3: Framework -->
+<div class="slide framework" data-document-role="page" data-label="03 — Framework">
+  <div class="sh"><span class="tag">Cante Sem Medo</span><span class="counter">3 / 7</span></div>
+  <div class="sb">
+    <div class="pill">O método</div>
+    <div class="h1">Toda voz<br>funciona em<br><em>3 camadas.</em></div>
+    <div class="cards">
+      <div class="card"><div class="card-num">F1</div><div><div class="card-title">Fluxo</div><div class="card-desc">O suporte do ar — a base de tudo</div></div></div>
+      <div class="card"><div class="card-num">F2</div><div><div class="card-title">Fonte</div><div class="card-desc">A produção do som — sua laringe em ação</div></div></div>
+      <div class="card"><div class="card-num">F3</div><div><div class="card-title">Filtro</div><div class="card-desc">A moldagem da voz — onde você aparece</div></div></div>
+    </div>
+  </div>
+  <div class="sf"><span class="brand">Erick Dias</span><span class="handle">@cantesemmedo</span></div>
+</div>
+
+<!-- SLIDE 4: F1 Fluxo -->
+<div class="slide pillar" data-document-role="page" data-label="04 — F1 Fluxo">
+  <div class="sh"><span class="tag">Pilar 01 / 03</span><span class="counter">4 / 7</span></div>
+  <div class="sb">
+    <div class="ghost">F1</div>
+    <div class="h1"><em>Fluxo</em><br>O combustível<br>da voz.</div>
+    <div class="div"></div>
+    <p class="bc">Sem suporte respiratório, a voz não tem de onde vir. O fluxo de ar é o que transforma intenção em som. Toda tensão vocal começa aqui — e toda liberdade começa por entender isso.</p>
+  </div>
+  <div class="sf"><span class="brand">Erick Dias</span><span class="handle">@cantesemmedo</span></div>
+</div>
+
+<!-- SLIDE 5: F2 Fonte -->
+<div class="slide pillar" data-document-role="page" data-label="05 — F2 Fonte">
+  <div class="sh"><span class="tag">Pilar 02 / 03</span><span class="counter">5 / 7</span></div>
+  <div class="sb">
+    <div class="ghost">F2</div>
+    <div class="h1"><em>Fonte</em><br>Onde o som<br>nasce.</div>
+    <div class="div"></div>
+    <p class="bc">A laringe produz o som bruto. Aprender a usar seus mecanismos — M1, M2, M0 — é o que separa quem força de quem flui. Não é força. É regulação.</p>
+  </div>
+  <div class="sf"><span class="brand">Erick Dias</span><span class="handle">@cantesemmedo</span></div>
+</div>
+
+<!-- SLIDE 6: F3 Filtro -->
+<div class="slide pillar" data-document-role="page" data-label="06 — F3 Filtro">
+  <div class="sh"><span class="tag">Pilar 03 / 03</span><span class="counter">6 / 7</span></div>
+  <div class="sb">
+    <div class="ghost">F3</div>
+    <div class="h1"><em>Filtro</em><br>A voz que<br>te revela.</div>
+    <div class="div"></div>
+    <p class="bc">O trato vocal — boca, língua, palato — molda a cor, o calor e a identidade da voz. Aqui você deixa de soar como "alguém cantando" e começa a soar como você.</p>
+  </div>
+  <div class="sf"><span class="brand">Erick Dias</span><span class="handle">@cantesemmedo</span></div>
+</div>
+
+<!-- SLIDE 7: CTA -->
+<div class="slide cta" data-document-role="page" data-label="07 — CTA">
+  <div class="sh"><span class="tag">Cante Sem Medo</span><span class="counter">7 / 7</span></div>
+  <div class="sb">
+    <div class="h1">Pronto para<br>cantar com<br><em>liberdade?</em></div>
+    <div class="div"></div>
+    <ul class="cta-list">
+      <li><span class="n">01</span><span>Salva esse carrossel — você vai querer revisitar na hora de praticar</span></li>
+      <li><span class="n">02</span><span>Manda pra alguém que diz que "não tem voz"</span></li>
+      <li><span class="n">03</span><span>Nos comentários: qual F é seu maior desafio hoje?</span></li>
+    </ul>
+  </div>
+  <div class="sf"><span class="brand">Erick Dias</span><span class="handle">@cantesemmedo</span></div>
+</div>
+
+</body>
+</html>
